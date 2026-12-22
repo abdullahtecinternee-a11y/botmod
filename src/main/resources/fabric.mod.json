@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "id": "botmod",
+  "version": "1.0.0",
+  "name": "Bot Mod",
+  "environment": "*",
+  "entrypoints": { "main": ["bots.BotMod"] },
+  "depends": { "fabricloader": ">=0.16.0", "minecraft": "1.21.5", "java": ">=21", "fabric-api": "*" }
+}
