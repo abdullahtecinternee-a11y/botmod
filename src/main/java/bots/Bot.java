@@ -13,6 +13,7 @@ import net.minecraft.world.entity.monster.Zombie;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 
 public class Bot extends Zombie {
     public enum Mode { STAY, FOLLOW, GOTO, KILL_HOSTILE, KILL_ALL, MINE }
@@ -27,6 +28,7 @@ public class Bot extends Zombie {
     public Bot(Level level) {
         super(EntityType.ZOMBIE, level);
         setInvulnerable(true);
+        getAttribute(Attributes.MOVEMENT_SPEED).setBaseValue(0.45);
         setPersistenceRequired();
     }
 
