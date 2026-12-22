@@ -8,13 +8,13 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
-import net.minecraft.world.entity.animal.IronGolem;
 import net.minecraft.world.entity.monster.Enemy;
+import net.minecraft.world.entity.monster.Zombie;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 
-public class Bot extends IronGolem {
+public class Bot extends Zombie {
     public enum Mode { STAY, FOLLOW, GOTO, KILL_HOSTILE, KILL_ALL, MINE }
 
     public UUID owner;
@@ -25,11 +25,14 @@ public class Bot extends IronGolem {
     private final Set<BlockPos> skipped = new HashSet<>();
 
     public Bot(Level level) {
-        super(EntityType.IRON_GOLEM, level);
+        super(EntityType.ZOMBIE, level);
         setInvulnerable(true);
+        setPersistenceRequired();
     }
 
-    @Override protected void registerGoals() {} // no normal golem behaviour
+    @Override protected void registerGoals() {} // no normal zombie behaviour
+    @Override protected boolean isSunSensitive() { return false; }
+    @Override protected boolean convertsInWater() { return false; }
     @Override public boolean shouldBeSaved() { return false; } // gone after restart
 
     public void order(Mode newMode, BlockPos pos, Block block) {
